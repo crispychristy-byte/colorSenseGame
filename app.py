@@ -147,6 +147,94 @@ st.markdown("""
     header {
         visibility: hidden;
     }
+
+    
+/* ==========================================
+   TEXT VISIBILITY IMPROVEMENT
+   전체 텍스트 가독성 개선
+========================================== */
+
+/* 기본 텍스트 색상 */
+.stApp {
+    color: #333333;
+}
+
+/* 일반 Markdown 텍스트 */
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span {
+    color: #444444;
+}
+
+/* Markdown 제목 */
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+.stMarkdown h4 {
+    color: #222222 !important;
+    font-weight: 800;
+}
+
+/* HOW TO PLAY 제목 및 설명 */
+.stMarkdown h3 {
+    color: #222222 !important;
+}
+
+.stMarkdown ul li {
+    color: #444444 !important;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+/* GAME OVER 및 일반 제목 */
+h1, h2, h3 {
+    color: #222222;
+}
+
+/* Streamlit 데이터 레이블 */
+div[data-testid="stMetricLabel"] {
+    color: #666666 !important;
+}
+
+div[data-testid="stMetricLabel"] p {
+    color: #666666 !important;
+    font-weight: 700;
+}
+
+/* Streamlit 데이터 숫자 */
+div[data-testid="stMetricValue"] {
+    color: #171717 !important;
+}
+
+/* Expander 제목 */
+.streamlit-expanderHeader,
+.streamlit-expanderHeader p {
+    color: #333333 !important;
+    font-weight: 600;
+}
+
+/* 버튼 외부의 일반 설명 */
+.stCaption,
+.stCaption p {
+    color: #666666 !important;
+}
+
+/* AI 분석 관련 보조 텍스트 */
+.ai-heading {
+    color: #222222 !important;
+}
+
+.section-label {
+    color: #666666 !important;
+}
+
+.instruction {
+    color: #444444 !important;
+}
+
+/* 페이지 하단 정보 */
+
 </style>
 """, unsafe_allow_html=True)
 
