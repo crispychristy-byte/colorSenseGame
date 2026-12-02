@@ -20,7 +20,7 @@ GAME_TIME = 60
 MAX_LIVES = 3
 
 # Groq AI 모델
-AI_MODEL = "llama-3.3-70b-versatile"
+AI_MODEL = "openai/gpt-oss-20b"
 
 
 # ==================================================
