@@ -235,6 +235,62 @@ div[data-testid="stMetricValue"] {
 
 /* 페이지 하단 정보 */
 
+
+/* ==========================================
+   BUTTON TEXT VISIBILITY
+   버튼 기본 글자색 및 호버 효과 개선
+========================================== */
+
+/* 일반 버튼 및 다운로드 버튼 */
+div.stButton > button,
+div.stDownloadButton > button {
+    background-color: #171717 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #171717 !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* 버튼 내부 텍스트 */
+div.stButton > button p,
+div.stDownloadButton > button p,
+div.stButton > button span,
+div.stDownloadButton > button span {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* 마우스를 올렸을 때 */
+div.stButton > button:hover,
+div.stDownloadButton > button:hover {
+    background-color: #333333 !important;
+    color: #FFFFFF !important;
+    border-color: #333333 !important;
+}
+
+/* 호버 시 내부 텍스트 */
+div.stButton > button:hover p,
+div.stDownloadButton > button:hover p,
+div.stButton > button:hover span,
+div.stDownloadButton > button:hover span {
+    color: #FFFFFF !important;
+}
+
+/* 버튼 클릭 시 */
+div.stButton > button:active,
+div.stDownloadButton > button:active {
+    background-color: #444444 !important;
+    color: #FFFFFF !important;
+}
+
+/* 비활성화 버튼도 글자 가독성 유지 */
+div.stButton > button:disabled,
+div.stDownloadButton > button:disabled {
+    background-color: #777777 !important;
+    color: #FFFFFF !important;
+    opacity: 0.7 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
