@@ -1,7 +1,6 @@
 import random
 import time
 import json
-import textwrap
 
 import streamlit as st
 from groq import Groq
@@ -32,17 +31,11 @@ AI_MODEL = "openai/gpt-oss-20b"
 #    표시되는 문제를 방지합니다.
 # ============================================================
 
-def render_html(content):
-    """HTML 전용 렌더러를 사용해 HTML 코드가 텍스트로 노출되지 않게 합니다."""
-    html_content = textwrap.dedent(content).strip()
-    st.html(html_content)
-
-
 # ============================================================
 # 3. 전체 디자인 CSS
 # ============================================================
 
-render_html("""
+st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -74,10 +67,17 @@ render_html("""
     line-height: 1.9;
 }
 
-/* 상단 로고 버튼 */
+/* 상단 로고 버튼: 페이지 전체 너비 기준 중앙정렬 */
 div.st-key-header_home_button {
-    display: flex;
-    justify-content: center;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+div.st-key-header_home_button button {
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
 div.st-key-header_home_button button {
@@ -155,13 +155,17 @@ div.stDownloadButton > button:disabled {
 }
 
 div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] *,
 div[data-testid="stMetricLabel"] p {
-    color: #666666 !important;
+    color: #171717 !important;
     font-weight: 700 !important;
+    opacity: 1 !important;
 }
 
-div[data-testid="stMetricValue"] {
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] * {
     color: #171717 !important;
+    opacity: 1 !important;
 }
 
 /* Expander */
@@ -547,27 +551,13 @@ def analyze_game(game_data):
 # ============================================================
 
 def render_header():
-    left, center, right = st.columns([1, 2, 1])
-
-    with center:
-        st.button(
-            "COLOR SENSE",
-            key="header_home_button",
-            on_click=go_home,
-        )
-
-    render_html("""
-    <div style="
-        text-align:center;
-        color:#777777;
-        font-size:13px;
-        letter-spacing:2px;
-        margin:0 0 35px 0;
-    ">
-        HOW SHARP ARE YOUR EYES?
-    </div>
-    """)
-
+    # 전체 페이지 너비를 기준으로 로고 버튼을 중앙에 배치합니다.
+    st.button(
+        "COLOR SENSE",
+        key="header_home_button",
+        on_click=go_home,
+    )
+    st.caption("HOW SHARP ARE YOUR EYES?")
     st.divider()
 
 
@@ -576,35 +566,11 @@ def render_header():
 # ============================================================
 
 def render_start_screen():
-    render_html("""
-    <div style="
-        text-align:center;
-        padding:30px 10px 25px 10px;
-    ">
-        <h2 style="
-            font-size:25px;
-            color:#171717;
-            font-weight:800;
-            margin-bottom:15px;
-        ">
-            FIND THE DIFFERENT COLOR
-        </h2>
-
-        <p style="
-            color:#666666;
-            line-height:1.8;
-            font-size:16px;
-            margin:0;
-        ">
-            Find the one tile with a different color.
-            <br>
-            You have 60 seconds and 3 lives.
-        </p>
-    </div>
-    """)
+    st.markdown("## FIND THE DIFFERENT COLOR")
+    st.write("Find the one tile with a different color.")
+    st.write("You have 60 seconds and 3 lives.")
 
     st.markdown("### HOW TO PLAY")
-
     st.markdown("""
     - 여러 색상 타일 중 다른 색상 하나를 찾으세요.
     - 정답을 맞히면 점수와 레벨이 올라갑니다.
@@ -634,7 +600,7 @@ def render_tile_button(index, color):
     button_key = f"tile_{st.session_state.round_id}_{index}"
 
     # Streamlit 버튼을 실제 색상 타일처럼 표시합니다.
-    render_html(f"""
+    st.html(f"""
     <style>
     div.st-key-{button_key} button {{
         background-color: {hex_color} !important;
@@ -691,40 +657,17 @@ def render_game_screen():
         st.rerun()
 
     col1, col2, col3 = st.columns(3)
-
     with col1:
         st.metric("LEVEL", st.session_state.level)
-
     with col2:
         st.metric("SCORE", st.session_state.score)
-
     with col3:
         st.metric("TIME", f"{remaining}s")
 
     hearts = "❤️ " * st.session_state.lives
     empty_hearts = "🖤 " * (MAX_LIVES - st.session_state.lives)
-
-    render_html(f"""
-    <div style="
-        text-align:center;
-        margin:18px 0 10px 0;
-        color:#444444;
-        font-weight:600;
-    ">
-        LIVES &nbsp; {hearts}{empty_hearts}
-    </div>
-    """)
-
-    render_html("""
-    <div style="
-        text-align:center;
-        color:#666666;
-        font-size:15px;
-        margin:15px 0 20px 0;
-    ">
-        Find the tile with a different color.
-    </div>
-    """)
+    st.markdown(f"**LIVES**  {hearts}{empty_hearts}")
+    st.caption("Find the tile with a different color.")
 
     grid_size = st.session_state.grid_size
     base_color = st.session_state.base_color
@@ -733,15 +676,9 @@ def render_game_screen():
 
     for row in range(grid_size):
         columns = st.columns(grid_size, gap="small")
-
         for col in range(grid_size):
             index = row * grid_size + col
-            color = (
-                different_color
-                if index == target_index
-                else base_color
-            )
-
+            color = different_color if index == target_index else base_color
             with columns[col]:
                 render_tile_button(index, color)
 
@@ -756,121 +693,39 @@ def render_game_screen():
 # ============================================================
 
 def render_game_over_screen():
-    render_html("""
-    <div style="
-        text-align:center;
-        padding:30px 10px 15px 10px;
-    ">
-        <h1 style="
-            font-size:38px;
-            font-weight:900;
-            color:#333333;
-            margin-bottom:15px;
-        ">
-            GAME OVER
-        </h1>
-
-        <p style="
-            color:#666666;
-            font-size:16px;
-        ">
-            Great effort! How sharp were your eyes?
-        </p>
-    </div>
-    """)
-
+    st.markdown("# GAME OVER")
+    st.write("Great effort! How sharp were your eyes?")
     st.divider()
 
     report = make_game_report()
-
     col1, col2 = st.columns(2)
 
     with col1:
         st.metric("FINAL SCORE", st.session_state.score)
         st.metric("ACCURACY", f"{report['accuracy_percent']}%")
-
     with col2:
-        st.metric(
-            "REACHED LEVEL",
-            st.session_state.max_level_reached,
-        )
-        st.metric(
-            "AVG. RESPONSE",
-            f"{report['average_reaction_time_seconds']}s",
-        )
+        st.metric("REACHED LEVEL", st.session_state.max_level_reached)
+        st.metric("AVG. RESPONSE", f"{report['average_reaction_time_seconds']}s")
 
     with st.expander("VIEW GAME STATISTICS"):
         st.write(f"총 시도 횟수: {report['total_attempts']}")
         st.write(f"정답 횟수: {report['correct_answers']}")
         st.write(f"오답 횟수: {report['wrong_answers']}")
-        st.write(
-            "최고 연속 정답: "
-            f"{report['best_consecutive_correct']}"
-        )
-        st.write(
-            f"플레이 시간: {report['game_duration_seconds']}초"
-        )
+        st.write(f"최고 연속 정답: {report['best_consecutive_correct']}")
+        st.write(f"플레이 시간: {report['game_duration_seconds']}초")
         st.write("레벨별 통계")
         st.json(report["level_statistics"])
 
     st.divider()
+    st.markdown("#### GROQ POWERED AI")
+    st.markdown("## AI PERFORMANCE ANALYSIS")
+    st.caption("Analyze your gameplay and discover your strengths.")
+    st.markdown("**YOUR PERSONAL GAME REPORT**")
+    st.write(
+        "AI가 실제 플레이 기록을 바탕으로 정답률, 반응 속도, "
+        "난이도별 성과를 분석합니다."
+    )
 
-    render_html("""
-    <div style="
-        text-align:center;
-        padding:15px 5px;
-    ">
-        <div style="
-            color:#666666;
-            font-size:11px;
-            font-weight:800;
-            letter-spacing:1.5px;
-        ">
-            GROQ POWERED AI
-        </div>
-
-        <div style="
-            color:#222222;
-            font-size:20px;
-            font-weight:800;
-            margin-top:8px;
-        ">
-            AI PERFORMANCE ANALYSIS
-        </div>
-
-        <p style="
-            color:#666666;
-            font-size:13px;
-        ">
-            Analyze your gameplay and discover your strengths.
-        </p>
-    </div>
-    """)
-
-    render_html("""
-    <div style="
-        background:#FFFFFF;
-        border:1px solid #E5E5E5;
-        border-radius:14px;
-        padding:22px;
-        margin:10px 0 15px 0;
-    ">
-        <b style="color:#222222;">
-            YOUR PERSONAL GAME REPORT
-        </b>
-
-        <p style="
-            color:#555555;
-            font-size:13px;
-            margin:10px 0 0 0;
-        ">
-            AI가 실제 플레이 기록을 바탕으로
-            정답률, 반응 속도, 난이도별 성과를 분석합니다.
-        </p>
-    </div>
-    """)
-
-    # AI 분석 실행
     if st.button(
         "✦ ANALYZE MY GAME WITH AI",
         type="primary",
@@ -884,26 +739,17 @@ def render_game_over_screen():
                 st.session_state.analysis_error = None
             except Exception as error:
                 st.session_state.analysis_error = str(error)
-
         st.rerun()
 
-    # 오류가 발생하면 오류 내용을 표시하고 재시도 가능하게 합니다.
     if st.session_state.analysis_error:
         st.error("AI 분석에 실패했습니다. 오류 내용을 확인해주세요.")
         st.code(st.session_state.analysis_error)
-
-        if st.button(
-            "RETRY AI ANALYSIS",
-            use_container_width=True,
-            key="retry_ai_button",
-        ):
+        if st.button("RETRY AI ANALYSIS", use_container_width=True, key="retry_ai_button"):
             st.session_state.analysis_error = None
             st.rerun()
 
-    # AI 분석 결과
     if st.session_state.analysis_result:
         st.success("AI 분석이 완료되었습니다!")
-
         with st.container(border=True):
             st.markdown("### ✦ AI PERFORMANCE REPORT")
             st.markdown(st.session_state.analysis_result)
@@ -914,7 +760,6 @@ def render_game_over_screen():
             + "\n\n"
             + st.session_state.analysis_result
         )
-
         st.download_button(
             label="DOWNLOAD AI REPORT",
             data=full_report,
@@ -925,12 +770,7 @@ def render_game_over_screen():
         )
 
     st.write("")
-
-    if st.button(
-        "PLAY AGAIN  ↻",
-        use_container_width=True,
-        key="play_again_button",
-    ):
+    if st.button("PLAY AGAIN  ↻", use_container_width=True, key="play_again_button"):
         start_game()
         st.rerun()
 
@@ -940,19 +780,8 @@ def render_game_over_screen():
 # ============================================================
 
 def render_footer():
-    render_html("""
-    <div style="
-        text-align:center;
-        color:#777777;
-        font-size:11px;
-        letter-spacing:1.5px;
-        padding:25px 0 15px 0;
-    ">
-        COLOR SENSE © 2026
-        <br><br>
-        TRAIN YOUR EYES. DISCOVER COLORS.
-    </div>
-    """)
+    st.caption("COLOR SENSE © 2026")
+    st.caption("TRAIN YOUR EYES. DISCOVER COLORS.")
 
 
 # ============================================================
