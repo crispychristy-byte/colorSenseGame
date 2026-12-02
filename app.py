@@ -33,11 +33,9 @@ AI_MODEL = "openai/gpt-oss-20b"
 # ============================================================
 
 def render_html(content):
-    """들여쓰기를 정리한 HTML을 Streamlit 화면에 출력합니다."""
-    st.markdown(
-        textwrap.dedent(content).strip(),
-        unsafe_allow_html=True,
-    )
+    """HTML 전용 렌더러를 사용해 HTML 코드가 텍스트로 노출되지 않게 합니다."""
+    html_content = textwrap.dedent(content).strip()
+    st.html(html_content)
 
 
 # ============================================================
